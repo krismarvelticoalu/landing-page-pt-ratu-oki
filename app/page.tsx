@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 
 // Shared animation variants
 const fadeUp = {
@@ -22,8 +22,11 @@ const staggerContainer = {
 
 export default function Home() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(2);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    setIsMobileMenuOpen(false);
+
     if (targetId === "beranda") {
       if (window.location.pathname === "/") {
         e.preventDefault();
@@ -73,9 +76,9 @@ export default function Home() {
             className="flex items-center justify-between py-8"
           >
             <div className="flex items-center">
-              <span className="text-2xl font-bold tracking-tight text-white">
+              <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-2xl font-bold tracking-tight text-white hover:opacity-80 transition cursor-pointer">
                 PT Ratu <span className="text-[#D4A373]">Oki</span>
-              </span>
+              </a>
             </div>
             
             <div className="hidden md:flex items-center space-x-8">
@@ -95,7 +98,51 @@ export default function Home() {
                 Beli Sekarang
               </button>
             </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden flex items-center">
+              <button 
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="text-white hover:text-[#D4A373] transition p-2 focus:outline-none"
+              >
+                {isMobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+              </button>
+            </div>
           </motion.nav>
+
+          {/* Mobile Menu Dropdown */}
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="md:hidden absolute top-[85px] left-6 right-6 bg-[#12301c]/95 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden z-50 border border-white/10"
+              >
+                <div className="flex flex-col p-6 space-y-6">
+                  <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-lg font-medium text-white hover:text-[#D4A373] transition px-2">
+                    Beranda
+                  </a>
+                  <div className="h-px w-full bg-white/10"></div>
+                  <a href="#tentang-kami" onClick={(e) => handleSmoothScroll(e, "tentang-kami")} className="text-lg font-medium text-white hover:text-[#D4A373] transition px-2">
+                    Tentang Kami
+                  </a>
+                  <div className="h-px w-full bg-white/10"></div>
+                  <a href="#keuntungan" onClick={(e) => handleSmoothScroll(e, "keuntungan")} className="text-lg font-medium text-white hover:text-[#D4A373] transition px-2">
+                    Keuntungan
+                  </a>
+                  <div className="h-px w-full bg-white/10"></div>
+                  <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-lg font-medium text-white hover:text-[#D4A373] transition px-2">
+                    FAQs
+                  </a>
+                  <button className="w-full rounded-full bg-[#D4A373] px-6 py-4 mt-2 text-base font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
+                    Beli Sekarang
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Hero Content */}
           <motion.div 
@@ -337,9 +384,9 @@ export default function Home() {
             
             {/* Column 1: Logo & Description */}
             <motion.div variants={fadeUp} className="flex flex-col md:col-span-2">
-              <span className="text-2xl font-bold tracking-tight text-white mb-6">
+              <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-2xl font-bold tracking-tight text-white mb-6 hover:opacity-80 transition cursor-pointer w-fit">
                 PT Ratu <span className="text-[#D4A373]">Oki</span>
-              </span>
+              </a>
               <p className="text-gray-400 leading-relaxed max-w-sm text-sm">
                 Pusat jual-beli, pemasokan, dan distribusi vanila berkualitas tinggi.
               </p>
