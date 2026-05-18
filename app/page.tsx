@@ -94,7 +94,7 @@ export default function Home() {
               <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-sm font-medium text-white hover:text-gray-200 transition">
                 FAQs
               </a>
-              <button className="rounded-full bg-[#D4A373] px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
+              <button className="whitespace-nowrap rounded-full bg-[#D4A373] px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
                 Hubungi Kami
               </button>
             </div>
@@ -136,7 +136,7 @@ export default function Home() {
                   <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-base font-medium text-white hover:text-[#D4A373] transition px-2">
                     FAQs
                   </a>
-                  <button className="w-full rounded-full bg-[#D4A373] px-6 py-4 mt-2 text-base font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
+                  <button className="w-full whitespace-nowrap rounded-full bg-[#D4A373] px-6 py-4 mt-2 text-base font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
                     Hubungi Kami
                   </button>
                 </div>
@@ -159,7 +159,7 @@ export default function Home() {
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit,
               </motion.p>
               <motion.div variants={fadeUp} className="mt-8">
-                <button className="rounded-full bg-[#D4A373] px-8 py-3.5 text-lg font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
+                <button className="whitespace-nowrap rounded-full bg-[#D4A373] px-8 py-3.5 text-lg font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
                   Hubungi Kami
                 </button>
               </motion.div>
@@ -362,7 +362,7 @@ export default function Home() {
               <p className="text-sm text-black mb-8 leading-relaxed">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit
               </p>
-              <button className="rounded-full bg-[#D4A373] px-8 py-3.5 text-lg font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
+              <button className="whitespace-nowrap rounded-full bg-[#D4A373] px-8 py-3.5 text-lg font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
                 Hubungi Kami
               </button>
             </motion.div>
