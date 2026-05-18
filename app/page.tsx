@@ -24,8 +24,6 @@ export default function Home() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(2);
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    if (targetId === "tentang-kami") return;
-    
     if (targetId === "beranda") {
       if (window.location.pathname === "/") {
         e.preventDefault();
@@ -56,14 +54,14 @@ export default function Home() {
     <main className="min-h-screen bg-white overflow-hidden">
       
       {/* Hero Section */}
-      <div className="relative min-h-screen w-full bg-black font-sans">
+      <div className="relative min-h-[120vh] w-full bg-black font-sans">
         {/* Background Image Layer with Blur and Opacity */}
         <motion.div 
           initial={{ scale: 1.1, opacity: 0 }}
           animate={{ scale: 1, opacity: 0.6 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
           className="absolute inset-0 bg-cover bg-center bg-no-repeat blur-[3px]"
-          style={{ backgroundImage: "url('/heroBackground.png')" }}
+          style={{ backgroundImage: "url('/heroBackground.jpg')" }}
         ></motion.div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
@@ -84,15 +82,15 @@ export default function Home() {
               <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-base font-medium text-white hover:text-gray-200 transition">
                 Beranda
               </a>
+              <a href="#tentang-kami" onClick={(e) => handleSmoothScroll(e, "tentang-kami")} className="text-base font-medium text-white hover:text-gray-200 transition">
+                Tentang Kami
+              </a>  
               <a href="#keuntungan" onClick={(e) => handleSmoothScroll(e, "keuntungan")} className="text-base font-medium text-white hover:text-gray-200 transition">
                 Keuntungan
               </a>
               <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-base font-medium text-white hover:text-gray-200 transition">
                 FAQs
               </a>
-              <Link href="#tentang-kami" className="text-base font-medium text-white hover:text-gray-200 transition">
-                Tentang Kami
-              </Link>
               <button className="rounded-full bg-[#D4A373] px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
                 Beli Sekarang
               </button>
@@ -121,7 +119,56 @@ export default function Home() {
             </div>
           </motion.div>
         </div>
+
+        {/* Smooth Color Transition to Tentang Kami */}
+        <div className="absolute bottom-0 left-0 right-0 flex flex-col z-10 pointer-events-none">
+          <div className="w-full h-[50vh] bg-gradient-to-t from-[#12301c] via-[#12301c]/50 to-[#12301c]/0"></div>
+          <div className="w-full h-16 bg-[#12301c]"></div>
+        </div>
       </div>
+
+      {/* Tentang Kami Section */}
+      <section id="tentang-kami" className="relative z-20 -mt-8 pt-8 bg-gradient-to-b from-[#12301c] to-[#1f5733] min-h-screen flex flex-col justify-center py-24 overflow-hidden">
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerContainer}
+          className="mx-auto max-w-7xl px-6 lg:px-8 w-full relative z-10"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-16 lg:gap-x-16 items-center">
+            
+            {/* Left Content */}
+            <div className="flex flex-col lg:pr-12">
+              <div className="flex items-center gap-6 mb-10">
+                <motion.div variants={fadeUp} className="relative w-20 h-20 sm:w-[5.5rem] sm:h-[5.5rem] rounded-full overflow-hidden shrink-0 border-2 border-[#D4A373]/30 shadow-lg">
+                  <Image src="/companyProfilePicture.png" alt="Company Profile" fill className="object-cover" />
+                </motion.div>
+                <motion.h2 variants={fadeUp} className="text-4xl font-bold text-white sm:text-[2.75rem] tracking-tight">
+                  Tentang Kami
+                </motion.h2>
+              </div>
+              <motion.p variants={fadeUp} className="text-[1.1rem] leading-[1.8] text-white/95 mb-8">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pellentesque, arcu ac faucibus commodo, mauris felis facilisis purus, vitae rhoncus tellus sem at erat. Cras convallis et nibh eu elementum. In euismod auctor dolor eu laoreet.
+              </motion.p>
+              <motion.p variants={fadeUp} className="text-[1.1rem] leading-[1.8] text-white/95">
+                Curabitur scelerisque dolor justo, vitae accumsan sapien fringilla sit amet. Morbi quis placerat lectus. Sed vel efficitur felis. Phasellus gravida, ante eget eleifend lacinia, nulla arcu molestie nulla, quis interdum est nisl in est. Suspendisse gravida sapien et nulla fringilla aliquet. Nullam congue cursus augue, non sodales ante finibus ac.
+              </motion.p>
+            </div>
+
+            {/* Right Image */}
+            <motion.div variants={fadeUp} className="relative w-[90%] sm:w-[80%] lg:w-[85%] xl:w-[75%] mx-auto aspect-[4/3] sm:aspect-square lg:aspect-[4/5] xl:aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] mt-8 lg:mt-0 transform hover:-translate-y-2 transition duration-700 border border-white/10 group">
+              <Image 
+                src="/tentangKami.png" 
+                alt="Tentang Kami" 
+                fill
+                className="object-cover group-hover:scale-105 transition duration-700"
+              />
+            </motion.div>
+
+          </div>
+        </motion.div>
+      </section>
 
       {/* Keuntungan & Manfaat Section */}
       <section id="keuntungan" className="bg-white min-h-screen flex flex-col justify-center py-24">
@@ -311,9 +358,9 @@ export default function Home() {
                 <a href="#keuntungan" onClick={(e) => handleSmoothScroll(e, "keuntungan")} className="text-gray-400 hover:text-white transition text-sm">
                   Keuntungan
                 </a>
-                <Link href="#tentang-kami" className="text-gray-400 hover:text-white transition text-sm">
+                <a href="#tentang-kami" onClick={(e) => handleSmoothScroll(e, "tentang-kami")} className="text-gray-400 hover:text-white transition text-sm">
                   Tentang Kami
-                </Link>
+                </a>
               </div>
             </motion.div>
 
