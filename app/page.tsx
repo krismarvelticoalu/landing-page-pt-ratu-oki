@@ -67,7 +67,7 @@ export default function Home() {
           style={{ backgroundImage: "url('/heroBackground.jpg')" }}
         ></motion.div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-7xl w-[90%] md:w-[80%]">
           {/* Navigation */}
           <motion.nav 
             initial={{ y: -20, opacity: 0 }}
@@ -76,26 +76,26 @@ export default function Home() {
             className="flex items-center justify-between py-8"
           >
             <div className="flex items-center">
-              <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-2xl font-bold tracking-tight text-white hover:opacity-80 transition cursor-pointer">
+              <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-xl font-bold tracking-tight text-white hover:opacity-80 transition cursor-pointer">
                 PT Ratu <span className="text-[#D4A373]">Oki</span>
               </a>
             </div>
             
             <div className="hidden md:flex items-center space-x-8">
-              <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-base font-medium text-white hover:text-gray-200 transition">
+              <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-sm font-medium text-white hover:text-gray-200 transition">
                 Beranda
               </a>
-              <a href="#tentang-kami" onClick={(e) => handleSmoothScroll(e, "tentang-kami")} className="text-base font-medium text-white hover:text-gray-200 transition">
+              <a href="#tentang-kami" onClick={(e) => handleSmoothScroll(e, "tentang-kami")} className="text-sm font-medium text-white hover:text-gray-200 transition">
                 Tentang Kami
               </a>  
-              <a href="#keuntungan" onClick={(e) => handleSmoothScroll(e, "keuntungan")} className="text-base font-medium text-white hover:text-gray-200 transition">
+              <a href="#keuntungan" onClick={(e) => handleSmoothScroll(e, "keuntungan")} className="text-sm font-medium text-white hover:text-gray-200 transition">
                 Keuntungan
               </a>
-              <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-base font-medium text-white hover:text-gray-200 transition">
+              <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-sm font-medium text-white hover:text-gray-200 transition">
                 FAQs
               </a>
               <button className="rounded-full bg-[#D4A373] px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
-                Beli Sekarang
+                Hubungi Kami
               </button>
             </div>
 
@@ -118,26 +118,26 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -20, scale: 0.95 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
-                className="md:hidden absolute top-[85px] left-6 right-6 bg-[#12301c]/95 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden z-50 border border-white/10"
+                className="md:hidden absolute top-[85px] left-0 right-0 mx-auto w-[90%] bg-[#12301c]/95 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden z-50 border border-white/10"
               >
                 <div className="flex flex-col p-6 space-y-6">
-                  <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-lg font-medium text-white hover:text-[#D4A373] transition px-2">
+                  <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-base font-medium text-white hover:text-[#D4A373] transition px-2">
                     Beranda
                   </a>
                   <div className="h-px w-full bg-white/10"></div>
-                  <a href="#tentang-kami" onClick={(e) => handleSmoothScroll(e, "tentang-kami")} className="text-lg font-medium text-white hover:text-[#D4A373] transition px-2">
+                  <a href="#tentang-kami" onClick={(e) => handleSmoothScroll(e, "tentang-kami")} className="text-base font-medium text-white hover:text-[#D4A373] transition px-2">
                     Tentang Kami
                   </a>
                   <div className="h-px w-full bg-white/10"></div>
-                  <a href="#keuntungan" onClick={(e) => handleSmoothScroll(e, "keuntungan")} className="text-lg font-medium text-white hover:text-[#D4A373] transition px-2">
+                  <a href="#keuntungan" onClick={(e) => handleSmoothScroll(e, "keuntungan")} className="text-base font-medium text-white hover:text-[#D4A373] transition px-2">
                     Keuntungan
                   </a>
                   <div className="h-px w-full bg-white/10"></div>
-                  <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-lg font-medium text-white hover:text-[#D4A373] transition px-2">
+                  <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-base font-medium text-white hover:text-[#D4A373] transition px-2">
                     FAQs
                   </a>
                   <button className="w-full rounded-full bg-[#D4A373] px-6 py-4 mt-2 text-base font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
-                    Beli Sekarang
+                    Hubungi Kami
                   </button>
                 </div>
               </motion.div>
@@ -152,15 +152,15 @@ export default function Home() {
             className="flex min-h-[calc(100vh-100px)] items-center pb-20"
           >
             <div className="max-w-xl">
-              <motion.h1 variants={fadeUp} className="text-5xl font-bold tracking-tight text-white sm:text-[3.5rem] sm:leading-tight">
+              <motion.h1 variants={fadeUp} className="text-4xl font-bold tracking-tight text-white sm:text-5xl sm:leading-tight">
                 PT Ratu <span className="text-[#D4A373]">Oki</span>
               </motion.h1>
-              <motion.p variants={fadeUp} className="mt-4 text-2xl leading-snug text-white max-w-md">
+              <motion.p variants={fadeUp} className="mt-4 text-xl leading-snug text-white max-w-md">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit,
               </motion.p>
               <motion.div variants={fadeUp} className="mt-8">
-                <button className="rounded-full bg-[#D4A373] px-8 py-3.5 text-xl font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
-                  Beli Sekarang
+                <button className="rounded-full bg-[#D4A373] px-8 py-3.5 text-lg font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
+                  Hubungi Kami
                 </button>
               </motion.div>
             </div>
@@ -181,7 +181,7 @@ export default function Home() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerContainer}
-          className="mx-auto max-w-7xl px-6 lg:px-8 w-full relative z-10"
+          className="mx-auto max-w-7xl w-[90%] md:w-[80%] relative z-10"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-16 lg:gap-x-16 items-center">
             
@@ -191,14 +191,14 @@ export default function Home() {
                 <motion.div variants={fadeUp} className="relative w-20 h-20 sm:w-[5.5rem] sm:h-[5.5rem] rounded-full overflow-hidden shrink-0 border-2 border-[#D4A373]/30 shadow-lg">
                   <Image src="/companyProfilePicture.png" alt="Company Profile" fill className="object-cover" />
                 </motion.div>
-                <motion.h2 variants={fadeUp} className="text-4xl font-bold text-white sm:text-[2.75rem] tracking-tight">
+                <motion.h2 variants={fadeUp} className="text-3xl font-bold text-white sm:text-4xl tracking-tight">
                   Tentang Kami
                 </motion.h2>
               </div>
-              <motion.p variants={fadeUp} className="text-[1.1rem] leading-[1.8] text-white/95 mb-8">
+              <motion.p variants={fadeUp} className="text-base leading-[1.8] text-white/95 mb-8">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pellentesque, arcu ac faucibus commodo, mauris felis facilisis purus, vitae rhoncus tellus sem at erat. Cras convallis et nibh eu elementum. In euismod auctor dolor eu laoreet.
               </motion.p>
-              <motion.p variants={fadeUp} className="text-[1.1rem] leading-[1.8] text-white/95">
+              <motion.p variants={fadeUp} className="text-base leading-[1.8] text-white/95">
                 Curabitur scelerisque dolor justo, vitae accumsan sapien fringilla sit amet. Morbi quis placerat lectus. Sed vel efficitur felis. Phasellus gravida, ante eget eleifend lacinia, nulla arcu molestie nulla, quis interdum est nisl in est. Suspendisse gravida sapien et nulla fringilla aliquet. Nullam congue cursus augue, non sodales ante finibus ac.
               </motion.p>
             </div>
@@ -224,16 +224,16 @@ export default function Home() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerContainer}
-          className="mx-auto max-w-7xl px-6 lg:px-8 w-full"
+          className="mx-auto max-w-7xl w-[90%] md:w-[80%]"
         >
           <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:gap-x-16 items-start">
             
             {/* Left Column: Keuntungan */}
             <motion.div variants={fadeUp} className="flex flex-col">
-              <h2 className="text-4xl font-bold tracking-tight text-black sm:text-5xl mb-6">
+              <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl mb-6">
                 Keuntungan
               </h2>
-              <p className="text-lg leading-8 text-black mb-10">
+              <p className="text-base leading-8 text-black mb-10">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
               </p>
               <div className="relative w-full aspect-[4/3] sm:aspect-[3/2] rounded-xl overflow-hidden shadow-lg">
@@ -256,10 +256,10 @@ export default function Home() {
                   className="object-cover transform hover:scale-105 transition duration-700"
                 />
               </div>
-              <h2 className="text-4xl font-bold tracking-tight text-black sm:text-5xl mb-6">
+              <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl mb-6">
                 Manfaat
               </h2>
-              <p className="text-lg leading-8 text-black">
+              <p className="text-base leading-8 text-black">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
               </p>
             </motion.div>
@@ -275,9 +275,9 @@ export default function Home() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerContainer}
-          className="mx-auto max-w-7xl px-6 lg:px-8 w-full"
+          className="mx-auto max-w-7xl w-[90%] md:w-[80%]"
         >
-          <motion.h2 variants={fadeUp} className="text-center text-4xl font-bold tracking-tight text-white sm:text-5xl mb-16">
+          <motion.h2 variants={fadeUp} className="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl mb-16">
             Testimony
           </motion.h2>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -292,8 +292,8 @@ export default function Home() {
                     className="w-full h-full object-cover rounded-full"
                   />
                 </div>
-                <h3 className="text-2xl font-bold text-black mb-4">Name</h3>
-                <p className="text-center text-gray-700 leading-relaxed">
+                <h3 className="text-xl font-bold text-black mb-4">Name</h3>
+                <p className="text-center text-sm text-gray-700 leading-relaxed">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 </p>
               </motion.div>
@@ -311,9 +311,9 @@ export default function Home() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerContainer}
-          className="mx-auto max-w-7xl px-6 lg:px-8 w-full"
+          className="mx-auto max-w-7xl w-[90%] md:w-[80%]"
         >
-          <motion.h2 variants={fadeUp} className="text-center text-4xl font-bold tracking-tight text-black sm:text-5xl mb-16">
+          <motion.h2 variants={fadeUp} className="text-center text-3xl font-bold tracking-tight text-black sm:text-4xl mb-16">
             FAQs
           </motion.h2>
           
@@ -325,7 +325,7 @@ export default function Home() {
                 <div key={index} className="bg-[#eef7f0] rounded-2xl overflow-hidden">
                   <button 
                     onClick={() => toggleFaq(index)}
-                    className="w-full font-medium text-lg text-black flex items-center justify-start gap-4 p-5 text-left hover:bg-[#e4f1e6] transition-colors"
+                    className="w-full font-medium text-base text-black flex items-center justify-start gap-4 p-5 text-left hover:bg-[#e4f1e6] transition-colors"
                   >
                     <motion.div
                       animate={{ rotate: openFaqIndex === index ? 180 : 0 }}
@@ -344,7 +344,7 @@ export default function Home() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                       >
-                        <div className="px-5 pb-5 pl-[4.25rem] text-black leading-relaxed">
+                        <div className="px-5 pb-5 pl-[4.25rem] text-sm text-black leading-relaxed">
                           <p>{faq.answer}</p>
                         </div>
                       </motion.div>
@@ -356,13 +356,13 @@ export default function Home() {
 
             {/* Right Side Card */}
             <motion.div variants={fadeUp} className="bg-[#eef7f0] rounded-3xl p-10 flex flex-col items-center text-center lg:mt-0 mt-8 shadow-sm hover:shadow-md transition-shadow">
-              <h3 className="text-2xl font-bold text-black mb-4">
+              <h3 className="text-xl font-bold text-black mb-4">
                 Do you have more questions?
               </h3>
-              <p className="text-black mb-8 leading-relaxed">
+              <p className="text-sm text-black mb-8 leading-relaxed">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit
               </p>
-              <button className="rounded-full bg-[#D4A373] px-8 py-3.5 text-xl font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
+              <button className="rounded-full bg-[#D4A373] px-8 py-3.5 text-lg font-bold text-white shadow-sm hover:bg-[#c39162] transition transform hover:scale-105">
                 Hubungi Kami
               </button>
             </motion.div>
@@ -378,16 +378,16 @@ export default function Home() {
           whileInView="visible"
           viewport={{ once: true }}
           variants={staggerContainer}
-          className="mx-auto max-w-7xl px-6 lg:px-8"
+          className="mx-auto max-w-7xl w-[90%] md:w-[80%]"
         >
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
             
             {/* Column 1: Logo & Description */}
             <motion.div variants={fadeUp} className="flex flex-col md:col-span-2">
-              <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-2xl font-bold tracking-tight text-white mb-6 hover:opacity-80 transition cursor-pointer w-fit">
+              <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-xl font-bold tracking-tight text-white mb-6 hover:opacity-80 transition cursor-pointer w-fit">
                 PT Ratu <span className="text-[#D4A373]">Oki</span>
               </a>
-              <p className="text-gray-400 leading-relaxed max-w-sm text-sm">
+              <p className="text-gray-400 leading-relaxed max-w-sm text-xs">
                 Pusat jual-beli, pemasokan, dan distribusi vanila berkualitas tinggi.
               </p>
             </motion.div>
@@ -396,16 +396,16 @@ export default function Home() {
             <motion.div variants={fadeUp} className="flex flex-col">
               <h3 className="text-white font-semibold mb-6">Navigasi</h3>
               <div className="grid grid-cols-2 gap-y-4 gap-x-8">
-                <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-gray-400 hover:text-white transition text-sm">
+                <a href="/" onClick={(e) => handleSmoothScroll(e, "beranda")} className="text-gray-400 hover:text-white transition text-xs">
                   Beranda
                 </a>
-                <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-gray-400 hover:text-white transition text-sm">
+                <a href="#faqs" onClick={(e) => handleSmoothScroll(e, "faqs")} className="text-gray-400 hover:text-white transition text-xs">
                   FAQs
                 </a>
-                <a href="#keuntungan" onClick={(e) => handleSmoothScroll(e, "keuntungan")} className="text-gray-400 hover:text-white transition text-sm">
+                <a href="#keuntungan" onClick={(e) => handleSmoothScroll(e, "keuntungan")} className="text-gray-400 hover:text-white transition text-xs">
                   Keuntungan
                 </a>
-                <a href="#tentang-kami" onClick={(e) => handleSmoothScroll(e, "tentang-kami")} className="text-gray-400 hover:text-white transition text-sm">
+                <a href="#tentang-kami" onClick={(e) => handleSmoothScroll(e, "tentang-kami")} className="text-gray-400 hover:text-white transition text-xs">
                   Tentang Kami
                 </a>
               </div>
@@ -414,7 +414,7 @@ export default function Home() {
             {/* Column 3: Kontak */}
             <motion.div variants={fadeUp} className="flex flex-col">
               <h3 className="text-white font-semibold mb-6">Kontak</h3>
-              <div className="flex flex-col gap-4 text-sm">
+              <div className="flex flex-col gap-4 text-xs">
                 <span className="text-gray-400">+62 812 3456 7890</span>
                 <span className="text-gray-400">info@ratuoki.com</span>
               </div>
